@@ -42,4 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
     points.forEach((point, i) => {
         myCollection.add(point.lat, point.lng);
     })
+
+    globalThis.myCollection = myCollection;
 });

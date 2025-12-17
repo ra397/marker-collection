@@ -33,6 +33,30 @@ export class MarkerCollection {
         return marker;
     }
 
+    setColor(color) {
+        this.color = color;
+        const newIcon = this.createIcon();
+        for (const marker of this.markers) {
+            marker.setIcon(newIcon);
+        }
+    }
+
+    getColor() {
+        return this.color;
+    }
+
+    setSize(size) {
+        this.size = size;
+        const newIcon = this.createIcon();
+        for (const marker of this.markers) {
+            marker.setIcon(newIcon);
+        }
+    }
+
+    getSize() {
+        return this.size;
+    }
+
     clear() {
         this.markers.forEach(m => m.setMap(null));
         this.markers = [];
