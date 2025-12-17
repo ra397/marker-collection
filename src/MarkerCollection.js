@@ -1,0 +1,40 @@
+export class MarkerCollection {
+    constructor(map) {
+        this.map = map;
+        this.markers = [];
+        this.size = 3.5;
+        this.color = "green";
+    }
+
+    createIcon() {
+        const s = this.size * 2;
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}">
+            <circle cx="${this.size}" cy="${this.size}"
+                    r="${this.size - 1}" fill="${this.color}" />
+          </svg>
+        `;
+
+        return {
+            url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg),
+            size: new google.maps.Size(s, s),
+            anchor: new google.maps.Point(this.size, this.size),
+        };
+    }
+
+    add(lat, lng) {
+        const marker = new google.maps.Marker({
+            position: { lat, lng },
+            map: this.map,
+            icon: this.createIcon(),
+        });
+
+        this.markers.push(marker);
+        return marker;
+    }
+
+    clear() {
+        this.markers.forEach(m => m.setMap(null));
+        this.markers = [];
+    }
+}
