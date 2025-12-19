@@ -49,8 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const myCollection = new MarkerCollection(map);
 
     points.forEach((point, i) => {
-        myCollection.add(point.lat, point.lng, {
+        const markerObj = myCollection.add(point.lat, point.lng, {
             id: ++id,
+        });
+
+        markerObj.marker.addListener('click', () => {
+            console.log('Clicked:', markerObj.properties.id);
         });
     });
 

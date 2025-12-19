@@ -48,12 +48,14 @@ export class MarkerCollection {
             icon: this.#createIcon(),
         });
 
-        this.markers.push({
+        const markerObj = {
             marker: marker,
             currentSize: this.size,
             properties: properties,
-        });
-        return marker;
+        };
+
+        this.markers.push(markerObj);
+        return markerObj;
     }
 
     setColor(color) {
