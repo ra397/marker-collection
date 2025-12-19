@@ -1,12 +1,12 @@
 export class MarkerCollection {
     constructor(map) {
         this.map = map;
-        this.markers = [];
+        this.markers = []; // { marker (google.maps.Marker), currentSize }
         this.size = 3.5;
         this.color = "green";
     }
 
-    createIcon() {
+    #createIcon() {
         const s = this.size * 2;
         const svg = `
           <svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}">
@@ -26,7 +26,7 @@ export class MarkerCollection {
         const marker = new google.maps.Marker({
             position: { lat, lng },
             map: this.map,
-            icon: this.createIcon(),
+            icon: this.#createIcon(),
         });
 
         this.markers.push(marker);
@@ -35,7 +35,7 @@ export class MarkerCollection {
 
     setColor(color) {
         this.color = color;
-        const newIcon = this.createIcon();
+        const newIcon = this.#createIcon();
         for (const marker of this.markers) {
             marker.setIcon(newIcon);
         }
@@ -47,7 +47,7 @@ export class MarkerCollection {
 
     setSize(size) {
         this.size = size;
-        const newIcon = this.createIcon();
+        const newIcon = this.#createIcon();
         for (const marker of this.markers) {
             marker.setIcon(newIcon);
         }
