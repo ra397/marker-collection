@@ -36,6 +36,8 @@ function getMarkerSizeForZoom(zoom) {
 // usage
 const points = generateLatLngs(10000);
 
+let id = 0;
+
 document.addEventListener('DOMContentLoaded', () => {
     globalThis.map = new google.maps.Map(document.getElementById("map"), {
         center: {lat: 39.5, lng: -98.35},
@@ -47,7 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const myCollection = new MarkerCollection(map);
 
     points.forEach((point, i) => {
-        myCollection.add(point.lat, point.lng);
+        myCollection.add(point.lat, point.lng, {
+            id: ++id,
+        });
     });
 
     map.addListener('zoom_changed', () => {

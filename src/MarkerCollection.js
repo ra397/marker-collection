@@ -1,7 +1,7 @@
 export class MarkerCollection {
     constructor(map) {
         this.map = map;
-        this.markers = []; // { marker (google.maps.Marker), currentSize }
+        this.markers = []; // { marker (google.maps.Marker), currentSize, properties }
         this.size = 2.5;
         this.color = "green";
 
@@ -41,14 +41,18 @@ export class MarkerCollection {
         }
     }
 
-    add(lat, lng) {
+    add(lat, lng, properties = {}) {
         const marker = new google.maps.Marker({
             position: { lat, lng },
             map: this.map,
             icon: this.#createIcon(),
         });
 
-        this.markers.push({ marker, currentSize: this.size });
+        this.markers.push({
+            marker: marker,
+            currentSize: this.size,
+            properties: properties,
+        });
         return marker;
     }
 
@@ -79,6 +83,18 @@ export class MarkerCollection {
 
     getSize() {
         return this.size;
+    }
+
+    hide() {
+        for (const markerObj of this.markers) {
+            markerObj.marker.setMap(null);
+        }
+    }
+
+    show() {
+        for (const markerObj of this.markers) {
+            markerObj.marker.setMap(this.map);
+        }
     }
 
     clear() {
