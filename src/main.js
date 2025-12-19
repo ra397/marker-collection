@@ -26,6 +26,13 @@ function generateLatLngs(count = 10000) {
     return points;
 }
 
+function getMarkerSizeForZoom(zoom) {
+    if (zoom <= 6) return 2.5;
+    if (zoom <= 8) return 3;
+    if (zoom <= 10) return 4;
+    return 5;
+}
+
 // usage
 const points = generateLatLngs(10000);
 
@@ -41,7 +48,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     points.forEach((point, i) => {
         myCollection.add(point.lat, point.lng);
-    })
+    });
+
+    map.addListener('zoom_changed', () => {
+        const zoom = map.getZoom();
+        const newSize = getMarkerSizeForZoom(zoom);
+        myCollection.setSize(newSize);
+    });
 
     globalThis.myCollection = myCollection;
 });

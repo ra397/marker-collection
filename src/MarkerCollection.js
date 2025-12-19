@@ -2,7 +2,7 @@ export class MarkerCollection {
     constructor(map) {
         this.map = map;
         this.markers = []; // { marker (google.maps.Marker), currentSize }
-        this.size = 3.5;
+        this.size = 2.5;
         this.color = "green";
     }
 
@@ -46,6 +46,7 @@ export class MarkerCollection {
     }
 
     setSize(size) {
+        if (this.size === size) return;
         this.size = size;
         const newIcon = this.#createIcon();
         for (const marker of this.markers) {
