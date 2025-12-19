@@ -28,8 +28,8 @@ function generateLatLngs(count = 10000) {
 
 function getMarkerSizeForZoom(zoom) {
     if (zoom <= 6) return 2.5;
-    if (zoom <= 8) return 3;
-    if (zoom <= 10) return 4;
+    if (zoom <= 8) return 3.5;
+    if (zoom <= 10) return 4.5;
     return 5;
 }
 

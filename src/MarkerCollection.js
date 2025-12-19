@@ -4,6 +4,10 @@ export class MarkerCollection {
         this.markers = []; // { marker (google.maps.Marker), currentSize }
         this.size = 2.5;
         this.color = "green";
+
+        this.map.addListener("idle", () => {
+            this.#updateVisibleMarkers();
+        })
     }
 
     #createIcon() {
@@ -22,6 +26,21 @@ export class MarkerCollection {
         };
     }
 
+    #isInViewport(marker) {
+        const bounds = this.map.getBounds();
+        return bounds && bounds.contains(marker.getPosition());
+    }
+
+    #updateVisibleMarkers() {
+        const icon = this.#createIcon();
+        for (const markerObj of this.markers) {
+            if (markerObj.currentSize !== this.size && this.#isInViewport(markerObj.marker)) {
+                markerObj.marker.setIcon(icon);
+                markerObj.currentSize = this.size;
+            }
+        }
+    }
+
     add(lat, lng) {
         const marker = new google.maps.Marker({
             position: { lat, lng },
@@ -29,15 +48,16 @@ export class MarkerCollection {
             icon: this.#createIcon(),
         });
 
-        this.markers.push(marker);
+        this.markers.push({ marker, currentSize: this.size });
         return marker;
     }
 
     setColor(color) {
+        if (this.color === color) return;
         this.color = color;
         const newIcon = this.#createIcon();
-        for (const marker of this.markers) {
-            marker.setIcon(newIcon);
+        for (const markerObj of this.markers) {
+            markerObj.marker.setIcon(newIcon);
         }
     }
 
@@ -49,8 +69,11 @@ export class MarkerCollection {
         if (this.size === size) return;
         this.size = size;
         const newIcon = this.#createIcon();
-        for (const marker of this.markers) {
-            marker.setIcon(newIcon);
+        for (const markerObj of this.markers) {
+            if (this.#isInViewport(markerObj.marker)) {
+                markerObj.marker.setIcon(newIcon);
+                markerObj.currentSize = this.size;
+            }
         }
     }
 
@@ -59,7 +82,7 @@ export class MarkerCollection {
     }
 
     clear() {
-        this.markers.forEach(m => m.setMap(null));
+        this.markers.forEach(markerObj => markerObj.marker.setMap(null));
         this.markers = [];
     }
 }
